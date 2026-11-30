@@ -13,7 +13,7 @@ const STAPPEN = [
   { view: 'reparaties', t: 'Reparaties', x: 'Auto\'s van klanten die voor onderhoud of reparatie binnenkomen, los van de eigen voorraad. Met status, wie het oppakt en wanneer het klaar moet zijn.' },
   { view: 'bestellingen', t: 'Bestellingen', x: 'Facturen en bestellingen. Schakel naar "Per leverancier" om te zien wat er bij elke leverancier nog openstaat en zet het met één tik op ontvangen.' },
   { view: 'matches', t: 'Matches', x: 'Klanten met een zoekwens die past bij een auto op voorraad, en of ze al geïnformeerd zijn.' },
-  { view: 'financien', t: 'Financiën', x: 'Alle geldzaken op één plek: geïnvesteerd, verwachte en gerealiseerde marge, consignatie en wat er nog openstaat.' },
+  { view: 'financien', t: 'Financiën', x: 'Alleen voor beheerders. Alle geldzaken op één plek: geïnvesteerd, verwachte en gerealiseerde marge, consignatie en wat er nog openstaat.' },
   { view: 'uren', t: 'Uren', x: 'Gewerkte uren per persoon en per auto.' },
   { view: null, doel: 'klantmodus', t: 'Bekijk als klant', x: 'Laat je de app aan een klant zien? Zet onderin het menu de klantmodus aan: prijzen, kosten en klantgegevens verdwijnen dan.' },
 ];

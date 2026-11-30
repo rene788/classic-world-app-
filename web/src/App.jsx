@@ -135,7 +135,7 @@ function Werkplaats({ uid, email }) {
   zetVerbergBedragen(!!klant);
   const showroom = klant && klant.modus !== 'hele';
   const rolTabs = !rol ? [] : zietGeld(rol)
-    ? [isBeheerder(rol) ? 'overzicht' : 'mijndag', 'sinds', 'voorraad', 'locaties', 'werk', 'werkplaats', 'planning', 'reparaties', 'matches', 'klanten', 'aanbod', 'bestellingen', 'financien', 'uren', ...(isBeheerder(rol) ? ['beheer'] : [])]
+    ? [isBeheerder(rol) ? 'overzicht' : 'mijndag', 'sinds', 'voorraad', 'locaties', 'werk', 'werkplaats', 'planning', 'reparaties', 'matches', 'klanten', 'aanbod', 'bestellingen', ...(isBeheerder(rol) ? ['financien'] : []), 'uren', ...(isBeheerder(rol) ? ['beheer'] : [])]
     : rol === 'monteur' ? ['werk', 'sinds', 'werkplaats', 'planning', 'reparaties', 'voorraad', 'locaties', 'uren'] : rol === 'meekijker' ? ['voorraad'] : [];
   // Klantmodus: showroom = alleen voorraad; hele app = alles behalve tabbladen met klantgegevens of inkoopprijzen
   const tabs = showroom ? ['voorraad'] : klant ? rolTabs.filter((t) => !['klanten', 'matches', 'beheer', 'aanbod', 'bestellingen', 'planning', 'sinds', 'werkplaats', 'reparaties', 'financien', 'locaties', 'mijndag'].includes(t)) : rolTabs;
