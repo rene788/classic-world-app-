@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 
 // Korte rondleiding langs de schermen die deze gebruiker heeft. Elke stap opent het scherm erbij.
 const STAPPEN = [
-  { view: 'overzicht', t: 'Dashboard', x: 'Je startpunt. De blokken bovenaan zijn klikbaar: tik erop voor de rekensom en de auto\'s erachter. Daaronder staan signalen die aandacht vragen.' },
+  { view: 'overzicht', t: 'Dashboard', x: 'Alleen voor beheerders. Bovenaan vier kerncijfers (tik erop voor de uitleg), daaronder wat er vandaag en deze week speelt, en wat aandacht vraagt per afdeling: verkoop, werkplaats en administratie.' },
+  { view: 'mijndag', t: 'Mijn dag', x: 'Je startpagina: afspraken van vandaag en deze week, wat verkoop moet oppakken (klanten informeren, reserveringen, consignatie) en wat collega\'s hebben veranderd.' },
   { view: 'sinds', t: 'Wat is er nieuw', x: 'Sinds je laatste dienst: wat collega\'s aan auto\'s hebben veranderd terwijl je weg was: nieuwe taken, statuswijzigingen, onderdelen binnen, nieuwe foto\'s. Vink per auto af wat je gezien hebt.' },
   { view: 'voorraad', t: 'Voorraad', x: 'Alle auto\'s, als kaarten of als lijst. Tik op een auto voor het dossier met gegevens, werkplaats, foto\'s, kosten en verkoop.' },
   { view: 'locaties', t: 'Locaties', x: 'Waar staat welke auto? Een tegel per locatie met hoe lang de auto er al staat. Sleep een auto naar een andere plek, of tik erop. Auto\'s die te lang bij een externe partner staan, krijgen een melding.' },
@@ -12,7 +13,7 @@ const STAPPEN = [
   { view: 'reparaties', t: 'Reparaties', x: 'Auto\'s van klanten die voor onderhoud of reparatie binnenkomen, los van de eigen voorraad. Met status, wie het oppakt en wanneer het klaar moet zijn.' },
   { view: 'bestellingen', t: 'Bestellingen', x: 'Facturen en bestellingen. Schakel naar "Per leverancier" om te zien wat er bij elke leverancier nog openstaat en zet het met één tik op ontvangen.' },
   { view: 'matches', t: 'Matches', x: 'Klanten met een zoekwens die past bij een auto op voorraad, en of ze al geïnformeerd zijn.' },
-  { view: 'financien', t: 'Financiën', x: 'Alle geldzaken op één plek: geïnvesteerd, verwachte en gerealiseerde marge, consignatie en wat er nog openstaat.' },
+  { view: 'financien', t: 'Financiën', x: 'Alleen voor beheerders. Alle geldzaken op één plek: geïnvesteerd, verwachte en gerealiseerde marge, consignatie en wat er nog openstaat.' },
   { view: 'uren', t: 'Uren', x: 'Gewerkte uren per persoon en per auto.' },
   { view: null, doel: 'klantmodus', t: 'Bekijk als klant', x: 'Laat je de app aan een klant zien? Zet onderin het menu de klantmodus aan: prijzen, kosten en klantgegevens verdwijnen dan.' },
 ];
