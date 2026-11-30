@@ -17,6 +17,7 @@ import Reparaties, { repOpen } from './views/Reparaties';
 import WerkplaatsTabel, { werkplaatsRijen } from './views/Werkplaats';
 import Financien from './views/Financien';
 import Locaties from './views/Locaties';
+import MijnDag from './views/MijnDag';
 import Rondleiding, { rondleidingAlGezien } from './Rondleiding';
 
 const EMPTY = Object.fromEntries(TABLES.map((t) => [t, []]));
@@ -134,10 +135,10 @@ function Werkplaats({ uid, email }) {
   zetVerbergBedragen(!!klant);
   const showroom = klant && klant.modus !== 'hele';
   const rolTabs = !rol ? [] : zietGeld(rol)
-    ? ['overzicht', 'sinds', 'voorraad', 'locaties', 'werk', 'werkplaats', 'planning', 'reparaties', 'matches', 'klanten', 'aanbod', 'bestellingen', 'financien', 'uren', ...(isBeheerder(rol) ? ['beheer'] : [])]
+    ? [isBeheerder(rol) ? 'overzicht' : 'mijndag', 'sinds', 'voorraad', 'locaties', 'werk', 'werkplaats', 'planning', 'reparaties', 'matches', 'klanten', 'aanbod', 'bestellingen', 'financien', 'uren', ...(isBeheerder(rol) ? ['beheer'] : [])]
     : rol === 'monteur' ? ['werk', 'sinds', 'werkplaats', 'planning', 'reparaties', 'voorraad', 'locaties', 'uren'] : rol === 'meekijker' ? ['voorraad'] : [];
   // Klantmodus: showroom = alleen voorraad; hele app = alles behalve tabbladen met klantgegevens of inkoopprijzen
-  const tabs = showroom ? ['voorraad'] : klant ? rolTabs.filter((t) => !['klanten', 'matches', 'beheer', 'aanbod', 'bestellingen', 'planning', 'sinds', 'werkplaats', 'reparaties', 'financien', 'locaties'].includes(t)) : rolTabs;
+  const tabs = showroom ? ['voorraad'] : klant ? rolTabs.filter((t) => !['klanten', 'matches', 'beheer', 'aanbod', 'bestellingen', 'planning', 'sinds', 'werkplaats', 'reparaties', 'financien', 'locaties', 'mijndag'].includes(t)) : rolTabs;
   const view = tabs.includes(nav.view) ? nav.view : tabs[0];
 
   const go = useCallback((v, extra = {}) => { setNav((n) => ({ ...n, view: v, ...extra })); window.scrollTo(0, 0); }, []);
@@ -168,6 +169,7 @@ function Werkplaats({ uid, email }) {
     reparaties: ['Reparaties', (raw.reparaties || []).filter(repOpen).length || null],
     financien: ['Financiën'],
     locaties: ['Locaties'],
+    mijndag: ['Mijn dag'],
   };
 
   const ctx = { d, raw, me, rol, uid, email, tabs, act, reload, toast, go, openCar, openKlant, nav, setNav,
@@ -175,7 +177,7 @@ function Werkplaats({ uid, email }) {
 
   const View = { overzicht: Overzicht, voorraad: Voorraad, werk: MijnWerk, planning: Planning, matches: Matches, klanten: Klanten,
     aanbod: Aanbod, bestellingen: Bestellingen, uren: Uren, beheer: Beheer,
-    sinds: SindsDienst, locaties: Locaties, werkplaats: WerkplaatsTabel, reparaties: Reparaties, financien: Financien }[view];
+    sinds: SindsDienst, locaties: Locaties, mijndag: MijnDag, werkplaats: WerkplaatsTabel, reparaties: Reparaties, financien: Financien }[view];
 
   return (
     <AppCtx.Provider value={ctx}>
@@ -239,8 +241,8 @@ function Werkplaats({ uid, email }) {
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
         <div className="kop-t">
-          {view === 'overzicht' && me && !klant && <div className="eyebrow">{new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })}</div>}
-          <h1>{view === 'overzicht' && me && !klant ? `${groet()} ${(me.naam || '').split(' ')[0]}`.trim() : labels[view]?.[0]}</h1>
+          {['overzicht', 'mijndag'].includes(view) && me && !klant && <div className="eyebrow">{new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })}</div>}
+          <h1>{['overzicht', 'mijndag'].includes(view) && me && !klant ? `${groet()} ${(me.naam || '').split(' ')[0]}`.trim() : labels[view]?.[0]}</h1>
         </div>
         {zietGeld(rol) && !klant && (
           <form className="hsearch" onSubmit={zoek} role="search">
@@ -295,7 +297,7 @@ function KlantmodusStart({ onClose, onStart }) {
 
 // Menu in de zijbalk: groepen zoals in het autodossier-ontwerp
 const MENU = [
-  { items: ['overzicht', 'sinds', 'voorraad', 'locaties', 'klanten', 'matches'] },
+  { items: ['overzicht', 'mijndag', 'sinds', 'voorraad', 'locaties', 'klanten', 'matches'] },
   { kop: 'Werkplaats', items: ['werk', 'werkplaats', 'planning', 'reparaties', 'uren', 'bestellingen'] },
   { kop: 'Beheer', items: ['financien', 'aanbod', 'beheer'] },
 ];
@@ -315,6 +317,7 @@ const ICONEN = {
   werkplaats: <><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.1-.4-.4-2.1z" /></>,
   reparaties: <><path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10" /><path d="M2 17h20M9 21h6M9 9h6M9 13h3" /></>,
   locaties: <><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></>,
+  mijndag: <><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" /><circle cx="12" cy="12" r="4" /></>,
   financien: <><path d="M17.5 6.5A7 7 0 1 0 17.5 17.5" /><path d="M4 10h9M4 14h9" /></>,
   beheer: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></>,
 };
